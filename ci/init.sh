@@ -15,7 +15,4 @@ git add .
 git commit -m "Update date terms.html: ${current_date}"
 
 git push origin main
-git push github main -f
-git push pgitlab main -f
-git push froggit main -f
 exit 0
