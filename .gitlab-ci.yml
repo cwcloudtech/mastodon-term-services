@@ -1,6 +1,18 @@
 stages:
+  - check
   - init
   - update
+
+# The mirror rules of Gitness wait for a green pipeline before they push to the other repositories: without any
+# job, nothing would be mirrored.
+check:
+  stage: check
+  script:
+    - test -s README.md
+  rules:
+    - if: $CI_COMMIT_REF_NAME =~ /main/
+  tags:
+    - mirror
 
 init:
   stage: init
@@ -13,7 +25,8 @@ init:
   tags:
     - mirror
 
-terms:
+# Disabled: there is no runner with the tag mastodon any more. Remove the leading dot to enable the job again.
+.terms:
   stage: update
   script:
     - setsid ./ci/update-terms.sh
@@ -22,7 +35,8 @@ terms:
   tags:
     - mastodon
 
-css:
+# Disabled: there is no runner with the tag mastodon any more. Remove the leading dot to enable the job again.
+.css:
   stage: update
   script:
     - setsid ./ci/update-css.sh
@@ -31,7 +45,8 @@ css:
   tags:
     - mastodon
 
-about:
+# Disabled: there is no runner with the tag mastodon any more. Remove the leading dot to enable the job again.
+.about:
   stage: update
   script:
     - setsid ./ci/update-about.sh
@@ -40,7 +55,8 @@ about:
   tags:
     - mastodon
 
-rules:
+# Disabled: there is no runner with the tag mastodon any more. Remove the leading dot to enable the job again.
+.rules:
   stage: update
   script:
     - setsid ./ci/update-rules.sh
@@ -49,7 +65,8 @@ rules:
   tags:
     - mastodon
 
-ban:
+# Disabled: there is no runner with the tag mastodon any more. Remove the leading dot to enable the job again.
+.ban:
   stage: update
   script:
     - setsid ./ci/update-ban.sh
